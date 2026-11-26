@@ -53,9 +53,10 @@ why the tour allocates one `@[]uint8` and reuses it for every read.
 
 A `File`, by contrast, is an owning `@File`, and **Binate runs no finalizers** —
 ever. A `File` dropped without `Close` leaks its descriptor until the process
-exits, so every open in the tour has a matching close. There is no `defer`;
-deterministic release is the language's answer, but a *descriptor* is the
-kernel's resource, not the refcount's.
+exits, so every open in the tour has a matching, explicit close (a
+`defer { f.Close() }` would close it when its block exits). Reference counting
+releases *memory* deterministically, but a *descriptor* is the kernel's
+resource, not the refcount's.
 
 ## Code against the interface, not the file
 
